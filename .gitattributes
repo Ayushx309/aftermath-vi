@@ -1,0 +1,10 @@
+* text=auto
+*.md text eol=lf
+*.yml text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
+*.cpp text eol=lf
+*.ini text eol=lf
+*.ps1 text eol=crlf
+*.asi binary
+*.zip binary

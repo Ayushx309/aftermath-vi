@@ -1,0 +1,25 @@
+/build/
+/dist/
+/.vs/
+/.idea/
+/.vscode/
+*.asi
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+*.zip
+*.log
+*.dmp
+*.user
+*.suo
+.env
+.env.*
+Thumbs.db
+Desktop.ini
+
+# Local banner copies
+/assets/* copy.png

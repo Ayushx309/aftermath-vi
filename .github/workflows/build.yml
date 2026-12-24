@@ -1,0 +1,35 @@
+name: Windows build and package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check tag matches VERSION
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $expected = 'v' + (Get-Content VERSION -Raw).Trim()
+          if ($env:GITHUB_REF_NAME -ne $expected) { throw 'Tag does not match VERSION.' }
+      - name: Build, test and package
+        shell: pwsh
+        run: ./scripts/Package.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AftermathVI-win64-candidate
+          path: |
+            dist/AftermathVI-*/*.zip
+            dist/AftermathVI-*/release-manifest.json
+            dist/AftermathVI-*/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
